@@ -1,0 +1,19 @@
+services:
+  newapi-workbuddy:
+    build: .
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - type: bind
+        source: ${STATE_DIR:-${HOME}/.local/state/newapi-workbuddy}
+        target: /state
+        bind:
+          create_host_path: false
+    networks: [gateway]
+networks:
+  gateway:
+    external: true
+    name: ${NEW_API_NETWORK:-new-api_default}

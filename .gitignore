@@ -1,0 +1,9 @@
+node_modules/
+state/
+.env*
+*.log
+*.key
+account.json*
+*.pem
+.DS_Store
+coverage/

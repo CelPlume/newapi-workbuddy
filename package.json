@@ -1,0 +1,20 @@
+{
+  "name": "newapi-workbuddy",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "dependencies": {
+    "@magpie-community/opencode-workbuddy-auth": "0.2.91"
+  },
+  "description": "WorkBuddy adapter for New API",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "start": "node server.mjs",
+    "login": "node login.mjs",
+    "key": "node login.mjs key"
+  }
+}
