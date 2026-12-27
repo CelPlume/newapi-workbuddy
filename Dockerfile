@@ -2,7 +2,7 @@ FROM node:24-slim
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
-COPY server.mjs provider.mjs ./
+COPY server.mjs provider.mjs checkin.mjs ./
 ENV HOST=0.0.0.0 PORT=8787 STATE_DIR=/state
 USER node
 EXPOSE 8787

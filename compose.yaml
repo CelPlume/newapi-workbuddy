@@ -6,6 +6,10 @@ services:
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
+    environment:
+      AUTO_CHECKIN: ${AUTO_CHECKIN:-true}
+      CHECKIN_AT: ${CHECKIN_AT:-}
+      MAX_CONCURRENT: ${MAX_CONCURRENT:-4}
     volumes:
       - type: bind
         source: ${STATE_DIR:-${HOME}/.local/state/newapi-workbuddy}
